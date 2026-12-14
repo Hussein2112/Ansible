@@ -1,0 +1,27 @@
+---
+- name: Install apache webserver and Enable firewall
+  hosts: all
+  tasks:
+  - name: install httpd
+    dnf:
+      name: httpd
+      state: present
+  - name: start httpd
+    service:
+      name: httpd
+      state: started
+#      enabled: true
+  - name: install firewalld
+    dnf:
+      name: firewalld
+      state: present
+  - name: start firewalld
+    service:
+      name: firewalld
+      state: started
+  - name: add httpd to  firewall
+    firewalld:
+      service: http
+      permanent: yes
+      immediate: yes
+      state: enabled
